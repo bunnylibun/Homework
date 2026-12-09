@@ -1,0 +1,71 @@
+#include <iostream>
+using namespace std;
+
+template <class T> class List;
+template <class T> class Iterator;
+
+template <class T>
+class Node {
+private:
+    T value;
+    Node<T>* next;
+
+    friend class List<T>;
+    friend class Iterator<T>;
+public:
+    Node(T val) : value(val), next(nullptr) {}
+    ~Node() {}
+};
+
+template <class T>
+class List {
+private:
+    Node<T>* head;
+public:
+    List() : head(nullptr) {}
+    T front() const {
+        return head->value;
+    }
+    void push_front(T val) {
+        Node<T>* newy = new Node<T>(val);
+        newy->next = head;
+        head = newy;
+    }
+    void pop_front() {
+        if (head == nullptr) throw runtime_error("List is empty!");
+        Node<T>* tmp = head;
+        head = head->next;
+        delete tmp;
+    }
+    void clear() {
+        while (head != nullptr) {
+            pop_front();
+        }
+    }
+    ~List() {clear();}
+
+    using iterator = Iterator<T>;
+    iterator begin() {return iterator(head);}
+    iterator end() {return iterator(nullptr);}
+};
+
+template <class T>
+class Iterator {
+private:
+    Node<T>* current;
+    friend class List<T>;
+public:
+    Iterator(Node<T>* node = nullptr) : current(node) {}
+    Iterator& operator++() {
+        if (current) current = current->next;
+        return *this;
+    }
+    Iterator operator++ (int) {
+        Iterator tmp = *this; 
+        ++(*this); 
+        return tmp;
+    }
+    bool operator==(const Iterator& other) const {return current == other.current;}
+    bool operator!=(const Iterator& other) const {return current != other.current;}
+    T& operator*() const {return current->value;}
+};
