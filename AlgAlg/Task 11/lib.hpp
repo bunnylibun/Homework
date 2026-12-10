@@ -37,6 +37,16 @@ public:
         head = head->next;
         delete tmp;
     }
+    void insert_after(iterator pos, const T& val) {
+        Node<T>* newy = new Node<T>(val);
+        newy->next = pos.current->next;
+        pos.current->next = newy;
+    }
+    void erase_after(iterator pos) {
+        Node<T>* tmp = pos.current->next;
+        pos.current->next = tmp->next;
+        delete tmp;
+    }
     void clear() {
         while (head != nullptr) {
             pop_front();
@@ -65,7 +75,7 @@ public:
         ++(*this); 
         return tmp;
     }
+    T& operator*() {return current->value;}
     bool operator==(const Iterator& other) const {return current == other.current;}
     bool operator!=(const Iterator& other) const {return current != other.current;}
-    T& operator*() const {return current->value;}
 };
