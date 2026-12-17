@@ -17,8 +17,8 @@ int main() {
     cout << "\n";
     cout << count(lst.begin(), lst.end(), 20) << endl;
     auto it = find(lst.begin(), lst.end(), 10);
-    if (it != lst.end()) {cout << "We have 10" << endl;
-    else {cout << "We don't have 10" << endl;
+    if (it != lst.end()) cout << "We have 10" << endl;
+    else cout << "We don't have 10" << endl;
     transform(lst.begin(), lst.end(), lst.begin(), [](int val) {
         return val*2;
     });
