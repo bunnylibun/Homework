@@ -1,8 +1,35 @@
 #include <iostream>
+#include <iterator>
 using namespace std;
 
 template <class T> class List;
 template <class T> class Iterator;
+template <class T> class Node;
+
+template <class T>
+class Iterator {
+private:
+    Node<T>* current;
+    friend class List<T>;
+public:
+    using __iterator_category = forward_iterator_tag;
+    using value_type = T;
+    using difference_type = ptrdiff_t;
+    
+    explicit Iterator(Node<T>* node = nullptr) : current(node) {}
+    Iterator& operator++() {
+        if (current) current = current->next;
+        return *this;
+    }
+    Iterator operator++ (int) {
+        Iterator tmp = *this; 
+        ++(*this); 
+        return tmp;
+    }
+    T& operator*() {return current->value;}
+    bool operator==(const Iterator& other) const {return current == other.current;}
+    bool operator!=(const Iterator& other) const {return current != other.current;}
+};
 
 template <class T>
 class Node {
@@ -37,6 +64,7 @@ public:
         head = head->next;
         delete tmp;
     }
+    using iterator = Iterator<T>;
     void insert_after(iterator pos, const T& val) {
         Node<T>* newy = new Node<T>(val);
         newy->next = pos.current->next;
@@ -54,28 +82,6 @@ public:
     }
     ~List() {clear();}
 
-    using iterator = Iterator<T>;
     iterator begin() {return iterator(head);}
     iterator end() {return iterator(nullptr);}
-};
-
-template <class T>
-class Iterator {
-private:
-    Node<T>* current;
-    friend class List<T>;
-public:
-    Iterator(Node<T>* node = nullptr) : current(node) {}
-    Iterator& operator++() {
-        if (current) current = current->next;
-        return *this;
-    }
-    Iterator operator++ (int) {
-        Iterator tmp = *this; 
-        ++(*this); 
-        return tmp;
-    }
-    T& operator*() {return current->value;}
-    bool operator==(const Iterator& other) const {return current == other.current;}
-    bool operator!=(const Iterator& other) const {return current != other.current;}
 };
